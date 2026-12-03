@@ -8,12 +8,20 @@ public class Kalkulaator {
         double viimane = 0;
 
         System.out.println("Kalkulaator");
+        System.out.println("+ : liitmine");
+        System.out.println("- : lahutamine");
+        System.out.println("* : korrutamine");
+        System.out.println("/ : jagamine");
+        System.out.println("% : jaak");
+        System.out.println("^ : astendamine");
+        System.out.println("r : ruutjuur (esimesest arvust)");
+        System.out.println("m : moodul (esimesest arvust)");
 
         while (true) {
             System.out.print("Esimene arv: ");
             double a = scanner.nextDouble();
 
-            System.out.print("Tehe (+, -, *, /, %, ^, r): ");
+            System.out.print("Tehe (+, -, *, /, %, ^, r, m): ");
             char op = scanner.next().charAt(0);
 
             System.out.print("Teine arv: ");
@@ -52,13 +60,17 @@ public class Kalkulaator {
                 System.out.println("Tulemus: " + viimane);
                 tehted++;
             }else if (op == 'r') {
-                if (a < 0){
+                if (a < 0) {
                     System.out.println("Negatiivsest arvust ei saa ruutjuurt votta");
                 } else {
                     viimane = Math.sqrt(a);
                     System.out.println("Tulemus: " + viimane);
                     tehted++;
                 }
+            }else if (op == 'm') {
+                    viimane = Math.abs(a);
+                    System.out.println("Tulemus: " + viimane);
+                    tehted++;
             }else {
                 System.out.println("Vale tehe");
             }
@@ -70,6 +82,8 @@ public class Kalkulaator {
             }
         }
         System.out.println("Tehtud tehteid: " + tehted);
+        double umardatud = Math.round(viimane * 100.0) / 100.0;
         System.out.println("Viimane vastus: " + viimane);
         scanner.close();
     }
+}
