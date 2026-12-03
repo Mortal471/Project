@@ -13,7 +13,7 @@ public class Kalkulaator {
             System.out.print("Esimene arv: ");
             double a = scanner.nextDouble();
 
-            System.out.print("Tehe (+, -, *, /, %, ^): ");
+            System.out.print("Tehe (+, -, *, /, %, ^, r): ");
             char op = scanner.next().charAt(0);
 
             System.out.print("Teine arv: ");
@@ -51,6 +51,10 @@ public class Kalkulaator {
                 viimane = Math.pow(a, b);
                 System.out.println("Tulemus: " + viimane);
                 tehted++;
+            }else if (op == 'r') {
+                    viimane = Math.sqrt(a, b);
+                    System.out.println("Tulemus: " + viimane);
+                    tehted++;
             }else {
                 System.out.println("Vale tehe");
             }
@@ -66,4 +70,3 @@ public class Kalkulaator {
         scanner.close();
     }
 }
-
