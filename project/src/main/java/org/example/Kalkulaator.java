@@ -52,9 +52,13 @@ public class Kalkulaator {
                 System.out.println("Tulemus: " + viimane);
                 tehted++;
             }else if (op == 'r') {
-                    viimane = Math.sqrt(a, b);
+                if (a < 0){
+                    System.out.println("Negatiivsest arvust ei saa ruutjuurt votta");
+                } else {
+                    viimane = Math.sqrt(a);
                     System.out.println("Tulemus: " + viimane);
                     tehted++;
+                }
             }else {
                 System.out.println("Vale tehe");
             }
@@ -69,4 +73,3 @@ public class Kalkulaator {
         System.out.println("Viimane vastus: " + viimane);
         scanner.close();
     }
-}
